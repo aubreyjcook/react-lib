@@ -15,7 +15,7 @@ This template provides a minimal setup to get React working in Vite with HMR, Ta
 pnpm install
 ```
 
-The project pins `node-linker=hoisted` in [`.npmrc`](.npmrc), so installs also work on Windows machines without symlink privileges.
+The project pins `nodeLinker: hoisted` in [`pnpm-workspace.yaml`](pnpm-workspace.yaml) (pnpm v11+ reads settings there instead of `.npmrc`), so installs also work on Windows machines without symlink privileges.
 
 ### Develop
 
@@ -75,6 +75,24 @@ export default WebApp
 
 Only the active shell is bundled. The shells are fully independent, so you can keep just one and delete the other folder once you settle on a direction.
 
+## Component library (`src/lib/`)
+
+`src/lib/` is a self-contained React + TypeScript component library. Components import only React and each other via relative paths — never app code — so the folder transplants as-is into any Vite + React + Tailwind v4 project. See [`src/lib/README.md`](src/lib/README.md) for the component recipe and the full transplant guide.
+
+- [`src/lib/index.ts`](src/lib/index.ts) — the public barrel export; one export line per component
+- [`src/lib/components/button/Button.tsx`](src/lib/components/button/Button.tsx) — the example `Button` (variants, sizes, `forwardRef`, plain Tailwind utilities)
+- [`src/lib/utils/cn.ts`](src/lib/utils/cn.ts) — dependency-free className joiner
+
+App code imports from it through the `@lib` alias, wired in [`vite.config.ts`](vite.config.ts) (`resolve.alias`) and [`tsconfig.app.json`](tsconfig.app.json) (`paths`). The site shell's "Component library" section demos the button.
+
+### Building the library as a package
+
+```sh
+pnpm build:lib
+```
+
+Bundles `src/lib` into `dist-lib/`: an ESM bundle, `.d.ts` declarations under `dist-lib/types/`, and a `package.json` (from [`lib.package.json`](lib.package.json)) with React as a peer dependency. Consume it from another project via `npm pack` or a `file:`/workspace dependency.
+
 ## Working with the layout
 
 ### Where things live
@@ -82,6 +100,7 @@ Only the active shell is bundled. The shells are fully independent, so you can k
 - [`src/site/SiteApp.tsx`](src/site/SiteApp.tsx) — the website page itself: a `<Header />`, the `<main>` sections, and a `<Footer />` inside a root `<div>` that stretches to full viewport height
 - [`src/site/Header.tsx`](src/site/Header.tsx) — sticky header; the `links` array at the top drives both the desktop nav and the mobile menu
 - [`src/site/Footer.tsx`](src/site/Footer.tsx) — footer; edit its `links` array to change the footer links
+- [`src/lib/`](src/lib/) — the transplantable component library (see the "Component library" section above)
 - [`src/index.css`](src/index.css) — Tailwind entry point: fonts under `@theme` and global base styles
 
 ### The section recipe

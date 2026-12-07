@@ -1,3 +1,4 @@
+import { Button } from '@lib'
 import Footer from './Footer'
 import Header from './Header'
 
@@ -77,6 +78,37 @@ function App() {
                   </p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Component library */}
+        <section
+          id="components"
+          className="scroll-mt-20 border-t border-neutral-200 dark:border-neutral-800"
+        >
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Component library
+            </h2>
+            <p className="mt-3 max-w-xl text-neutral-600 dark:text-neutral-400">
+              These controls are imported from{' '}
+              <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm dark:bg-neutral-900">
+                @lib
+              </code>{' '}
+              — the self-contained library in{' '}
+              <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm dark:bg-neutral-900">
+                src/lib
+              </code>{' '}
+              that transplants as-is into other Vite + React projects.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button>Primary</Button>
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button size="sm">Small</Button>
+              <Button size="lg">Large</Button>
+              <Button disabled>Disabled</Button>
             </div>
           </div>
         </section>

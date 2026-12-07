@@ -1,0 +1,7 @@
+# pnpm settings (v11+ reads settings from here, not .npmrc).
+# The hoisted linker avoids symlinks so installs work on Windows machines
+# without Developer Mode / admin symlink privileges.
+nodeLinker: hoisted
+
+publicHoistPattern:
+  - '@typescript/*'
