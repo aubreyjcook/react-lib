@@ -77,7 +77,7 @@ Only the active shell is bundled. The shells are fully independent, so you can k
 
 ## Component library (`src/lib/`)
 
-`src/lib/` is a self-contained React + TypeScript component library. Components import only React and each other via relative paths — never app code — so the folder transplants as-is into any Vite + React + Tailwind v4 project. See [`src/lib/README.md`](src/lib/README.md) for the component recipe and the full transplant guide.
+`src/lib/` is a self-contained React + TypeScript component library. Components import only React and each other via relative paths — never app code — so the folder transplants as-is into any Vite + React + Tailwind v4 project. See [`src/lib/README.md`](src/lib/README.md) for the authoring conventions, the step-by-step walkthrough for adding components, and the transplant guide.
 
 - [`src/lib/index.ts`](src/lib/index.ts) — the public barrel export; one export line per component
 - [`src/lib/components/button/Button.tsx`](src/lib/components/button/Button.tsx) — the example `Button` (variants, sizes, `forwardRef`, plain Tailwind utilities)
