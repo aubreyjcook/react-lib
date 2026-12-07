@@ -3,7 +3,8 @@
 Self-contained React + TypeScript components shared across projects. The
 folder is deliberately standalone: components import only from `react` and
 from inside this folder (relative paths), so the whole directory can be
-copied into another Vite + React project and used as-is.
+copied into another Vite + React project and used as-is. The site shell
+(`src/site/`) doubles as a live demo of everything exported here.
 
 ## Layout
 
@@ -43,7 +44,9 @@ transplantable:
 
 ## Adding a component
 
-Follow the steps below. A `Badge` component is used as the worked example.
+Follow the steps below. `Badge` — which ships in the library — is used as
+the worked example, and the site shell's "Components" showcase is its live
+demo.
 
 ### 1. Create the component file
 
@@ -116,7 +119,7 @@ export type { BadgeProps, BadgeVariant } from './components/badge'
 ### 4. Check it visually in the app
 
 Import it in a shell and render a few configurations — the site shell's
-"Component library" section in `src/site/SiteApp.tsx` is the natural place:
+"Components" showcase in `src/site/SiteApp.tsx` is the natural place:
 
 ```tsx
 import { Badge } from '@lib'

@@ -48,13 +48,15 @@ Styling is done with [Tailwind CSS](https://tailwindcss.com/) v4 through the off
 
 ## Shells
 
-The app boots into one of two shells, picked by a one-line switch in [`src/App.tsx`](src/App.tsx). The website skeleton is the default.
+The app boots into one of two shells, picked by a one-line switch in [`src/App.tsx`](src/App.tsx). The website shell is the default.
 
 ### Website shell (`src/site/`)
 
-- [`src/site/SiteApp.tsx`](src/site/SiteApp.tsx) — page sections (hero, features, about, contact) assembled with Tailwind utilities
-- [`src/site/Header.tsx`](src/site/Header.tsx) — sticky header with a responsive nav that collapses to a toggle menu on small screens
-- [`src/site/Footer.tsx`](src/site/Footer.tsx) — footer with placeholder links
+The website shell doubles as a live demo of the component library: every control and layout block on the page is imported from `@lib`.
+
+- [`src/site/SiteApp.tsx`](src/site/SiteApp.tsx) — the demo page: a hero, a component showcase (Button, ButtonLink, Badge, Card), and content sections composed from the library's layout primitives
+- [`src/site/Header.tsx`](src/site/Header.tsx) — sticky header with a responsive nav that collapses to a toggle menu on small screens (uses `ButtonLink` and `Container` from the library)
+- [`src/site/Footer.tsx`](src/site/Footer.tsx) — footer built on the library's `Container`
 
 ### Web app shell (`src/web/`)
 
@@ -80,10 +82,13 @@ Only the active shell is bundled. The shells are fully independent, so you can k
 `src/lib/` is a self-contained React + TypeScript component library. Components import only React and each other via relative paths — never app code — so the folder transplants as-is into any Vite + React + Tailwind v4 project. See [`src/lib/README.md`](src/lib/README.md) for the authoring conventions, the step-by-step walkthrough for adding components, and the transplant guide.
 
 - [`src/lib/index.ts`](src/lib/index.ts) — the public barrel export; one export line per component
-- [`src/lib/components/button/Button.tsx`](src/lib/components/button/Button.tsx) — the example `Button` (variants, sizes, `forwardRef`, plain Tailwind utilities)
+- [`src/lib/components/button/`](src/lib/components/button/) — `Button` and `ButtonLink` (variants, sizes, `forwardRef`)
+- [`src/lib/components/badge/`](src/lib/components/badge/) — `Badge` status labels
+- [`src/lib/components/card/`](src/lib/components/card/) — `Card` bordered container
+- [`src/lib/components/container/`](src/lib/components/container/), [`section/`](src/lib/components/section/), [`section-heading/`](src/lib/components/section-heading/) — the layout primitives the site shell is composed from
 - [`src/lib/utils/cn.ts`](src/lib/utils/cn.ts) — dependency-free className joiner
 
-App code imports from it through the `@lib` alias, wired in [`vite.config.ts`](vite.config.ts) (`resolve.alias`) and [`tsconfig.app.json`](tsconfig.app.json) (`paths`). The site shell's "Component library" section demos the button.
+App code imports from it through the `@lib` alias, wired in [`vite.config.ts`](vite.config.ts) (`resolve.alias`) and [`tsconfig.app.json`](tsconfig.app.json) (`paths`). The website shell is a live demo of the whole library — see the "Components" section of the page.
 
 ### Building the library as a package
 
@@ -97,7 +102,7 @@ Bundles `src/lib` into `dist-lib/`: an ESM bundle, `.d.ts` declarations under `d
 
 ### Where things live
 
-- [`src/site/SiteApp.tsx`](src/site/SiteApp.tsx) — the website page itself: a `<Header />`, the `<main>` sections, and a `<Footer />` inside a root `<div>` that stretches to full viewport height
+- [`src/site/SiteApp.tsx`](src/site/SiteApp.tsx) — the demo page, assembled entirely from `@lib` components: a hero, a component showcase, and content sections inside a root `<div>` that stretches to full viewport height
 - [`src/site/Header.tsx`](src/site/Header.tsx) — sticky header; the `links` array at the top drives both the desktop nav and the mobile menu
 - [`src/site/Footer.tsx`](src/site/Footer.tsx) — footer; edit its `links` array to change the footer links
 - [`src/lib/`](src/lib/) — the transplantable component library (see the "Component library" section above)
@@ -105,35 +110,30 @@ Bundles `src/lib` into `dist-lib/`: an ESM bundle, `.d.ts` declarations under `d
 
 ### The section recipe
 
-Every page section follows the same pattern:
+The section recipe is encapsulated in the library: `Section` draws the hairline separator and keeps anchor targets clear of the sticky header, `Container` is the content column, and `SectionHeading` renders the title block. A new page section is just:
 
 ```tsx
-<section
-  id="your-section"
-  className="scroll-mt-20 border-t border-neutral-200 dark:border-neutral-800"
->
-  <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-    <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-      Section title
-    </h2>
+<Section id="your-section">
+  <Container className="py-16 sm:py-24">
+    <SectionHeading title="Section title" description="Optional supporting copy." />
     {/* section content */}
-  </div>
-</section>
+  </Container>
+</Section>
 ```
 
-- The inner `div` is the content column: `max-w-6xl` caps the width, `px-4 sm:px-6` the gutters, and `py-16 sm:py-24` the vertical rhythm.
-- The `border-t` on the `<section>` draws the hairline separator — drop it to merge a section visually with the one above.
-- `scroll-mt-20` keeps anchor targets clear of the sticky header, so keep it on every section that has an `id` linked from the nav.
+- `Container` caps the width (`max-w-6xl`) and adds the page gutters (`px-4 sm:px-6`); pass the vertical rhythm via `className` as above.
+- `Section` draws the top hairline (`border-t`) by default — pass `bordered={false}` to merge a section visually with the one above (the hero does this).
+- Every component still accepts plain Tailwind `className`s, so the raw recipe works unchanged if you prefer to hand-roll a section.
 
 ### Adding a new section
 
-1. Copy the recipe above into `<main>` in [`src/site/SiteApp.tsx`](src/site/SiteApp.tsx).
+1. Add the snippet above to `<main>` in [`src/site/SiteApp.tsx`](src/site/SiteApp.tsx).
 2. Add `{ href: '#your-section', label: 'Your section' }` to the `links` array in [`src/site/Header.tsx`](src/site/Header.tsx) — the desktop nav and the mobile menu update automatically.
 3. Check it at mobile and desktop widths with `pnpm dev`.
 
 ### Resizing the site
 
-The content column width comes from `max-w-6xl`, repeated in the header, footer, and each section container. Change it in all three places (or promote the repeated classes to a shared component) to resize the whole site at once.
+The content column width now lives in one place: `max-w-6xl` in [`src/lib/components/container/Container.tsx`](src/lib/components/container/Container.tsx). The header, footer, and every section use that component, so editing it resizes the whole site at once.
 
 ### Colors and dark mode
 

@@ -1,3 +1,5 @@
+import { Container } from '@lib'
+
 const year = new Date().getFullYear()
 
 const links = [
@@ -10,7 +12,7 @@ const links = [
 export default function Footer() {
   return (
     <footer className="border-t border-neutral-200 dark:border-neutral-800">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6">
+      <Container className="flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
         <p className="text-sm text-neutral-500 dark:text-neutral-400">
           © {year} Acme. All rights reserved.
         </p>
@@ -25,7 +27,7 @@ export default function Footer() {
             </a>
           ))}
         </nav>
-      </div>
+      </Container>
     </footer>
   )
 }

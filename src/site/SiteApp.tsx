@@ -1,22 +1,47 @@
-import { Button } from '@lib'
+import {
+  Badge,
+  Button,
+  ButtonLink,
+  Card,
+  Container,
+  Section,
+  SectionHeading,
+} from '@lib'
 import Footer from './Footer'
 import Header from './Header'
 
 const features = [
   {
-    title: 'Responsive',
+    title: 'Transplantable',
     description:
-      'A mobile-first layout that adapts from phone to desktop with Tailwind breakpoints.',
+      'Copy src/lib into any Vite + React + Tailwind v4 project. Components import only React and each other.',
   },
   {
-    title: 'Dark mode',
+    title: 'Built as a package',
     description:
-      'Follows your system preference out of the box with Tailwind dark: variants.',
+      'pnpm build:lib emits an ESM bundle, .d.ts declarations, and React as a peer dependency.',
   },
   {
     title: 'Type-safe',
     description:
-      'React 19 and TypeScript with a small component structure that is easy to extend.',
+      'Fully typed props with forwardRef support, working in React 18 and 19 codebases alike.',
+  },
+]
+
+const cardDemos = [
+  {
+    title: 'Feature card',
+    description: "The bordered container behind the 'What's included' grid below.",
+  },
+  {
+    title: 'Composable',
+    description:
+      'Section, Container, and SectionHeading stack with plain Tailwind utilities.',
+  },
+  {
+    title: 'Overridable',
+    description:
+      'Every component accepts className and merges it last, so you can restyle anything.',
   },
 ]
 
@@ -27,129 +52,144 @@ function App() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section
-          id="home"
-          className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 text-center sm:px-6 sm:py-32"
-        >
-          <h1 className="mx-auto max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
-            A minimal starting point for your website
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-neutral-600 dark:text-neutral-400">
-            A clean, responsive shell with a header, hero, content sections,
-            and footer — ready to be customized.
-          </p>
-          <div className="mt-10 flex items-center justify-center gap-4">
-            <a
-              href="#contact"
-              className="rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-medium text-neutral-50 transition-colors hover:bg-neutral-700 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:bg-neutral-200"
-            >
-              Get started
-            </a>
-            <a
-              href="#features"
-              className="rounded-lg border border-neutral-300 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
-            >
-              Learn more
-            </a>
-          </div>
-        </section>
+        <Section id="home" bordered={false}>
+          <Container className="py-24 text-center sm:py-32">
+            <Badge>React 19 · Vite · Tailwind v4</Badge>
+            <h1 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
+              One component library, every project
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-neutral-600 dark:text-neutral-400">
+              This site is the live demo — every control and section on the
+              page comes from{' '}
+              <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm dark:bg-neutral-900">
+                src/lib
+              </code>
+              , a self-contained library that transplants as-is into any Vite
+              + React project.
+            </p>
+            <div className="mt-10 flex items-center justify-center gap-4">
+              <ButtonLink href="#components">Browse the components</ButtonLink>
+              <ButtonLink href="#features" variant="secondary">
+                What's included
+              </ButtonLink>
+            </div>
+          </Container>
+        </Section>
+
+        {/* Component showcase */}
+        <Section id="components">
+          <Container className="py-16 sm:py-24">
+            <SectionHeading
+              title="Components"
+              description="Every control on this page is imported from src/lib through the @lib alias — the same imports work after transplanting the folder into another project."
+            />
+
+            <div className="mt-10 space-y-12">
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+                  Button
+                </h3>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <Button>Primary</Button>
+                  <Button variant="secondary">Secondary</Button>
+                  <Button variant="ghost">Ghost</Button>
+                  <Button size="sm">Small</Button>
+                  <Button size="lg">Large</Button>
+                  <Button disabled>Disabled</Button>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+                  ButtonLink
+                </h3>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <ButtonLink href="#components">Primary</ButtonLink>
+                  <ButtonLink href="#components" variant="secondary">
+                    Secondary
+                  </ButtonLink>
+                  <ButtonLink href="#components" variant="ghost">
+                    Ghost
+                  </ButtonLink>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+                  Badge
+                </h3>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <Badge>Neutral</Badge>
+                  <Badge variant="success">Success</Badge>
+                  <Badge variant="warning">Warning</Badge>
+                  <Badge variant="danger">Danger</Badge>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+                  Card
+                </h3>
+                <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {cardDemos.map((demo) => (
+                    <Card key={demo.title}>
+                      <h4 className="font-semibold">{demo.title}</h4>
+                      <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                        {demo.description}
+                      </p>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Container>
+        </Section>
 
         {/* Features */}
-        <section
-          id="features"
-          className="scroll-mt-20 border-t border-neutral-200 dark:border-neutral-800"
-        >
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              What's included
-            </h2>
-            <p className="mt-3 max-w-xl text-neutral-600 dark:text-neutral-400">
-              The essentials you need to start building, nothing more.
-            </p>
+        <Section id="features">
+          <Container className="py-16 sm:py-24">
+            <SectionHeading
+              title="What's included"
+              description="The essentials you need to start building, nothing more."
+            />
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((feature) => (
-                <div
-                  key={feature.title}
-                  className="rounded-xl border border-neutral-200 p-6 dark:border-neutral-800"
-                >
+                <Card key={feature.title}>
                   <h3 className="font-semibold">{feature.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                     {feature.description}
                   </p>
-                </div>
+                </Card>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Component library */}
-        <section
-          id="components"
-          className="scroll-mt-20 border-t border-neutral-200 dark:border-neutral-800"
-        >
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Component library
-            </h2>
-            <p className="mt-3 max-w-xl text-neutral-600 dark:text-neutral-400">
-              These controls are imported from{' '}
-              <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm dark:bg-neutral-900">
-                @lib
-              </code>{' '}
-              — the self-contained library in{' '}
-              <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-sm dark:bg-neutral-900">
-                src/lib
-              </code>{' '}
-              that transplants as-is into other Vite + React projects.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button>Primary</Button>
-              <Button variant="secondary">Secondary</Button>
-              <Button variant="ghost">Ghost</Button>
-              <Button size="sm">Small</Button>
-              <Button size="lg">Large</Button>
-              <Button disabled>Disabled</Button>
-            </div>
-          </div>
-        </section>
+          </Container>
+        </Section>
 
         {/* About */}
-        <section
-          id="about"
-          className="scroll-mt-20 border-t border-neutral-200 dark:border-neutral-800"
-        >
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">About</h2>
-              <p className="mt-6 text-neutral-600 dark:text-neutral-400">
-                Replace this placeholder copy with your own story. Each section
-                sits in a max-width container with generous vertical rhythm, so
-                content stays readable as you add more of it.
-              </p>
-            </div>
-          </div>
-        </section>
+        <Section id="about">
+          <Container className="py-16 sm:py-24">
+            <SectionHeading
+              title="About the library"
+              description="src/lib is deliberately standalone: components import only React and each other, use plain Tailwind utilities for styling, and keep state local — so a folder copy is all a project needs."
+            />
+          </Container>
+        </Section>
 
         {/* Contact */}
-        <section
-          id="contact"
-          className="scroll-mt-20 border-t border-neutral-200 dark:border-neutral-800"
-        >
-          <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-24">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Get in touch
-            </h2>
-            <p className="mx-auto mt-3 max-w-md text-neutral-600 dark:text-neutral-400">
-              Have a question or want to work together? Drop us a line.
-            </p>
-            <a
-              href="mailto:hello@example.com"
-              className="mt-8 inline-flex rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-medium text-neutral-50 transition-colors hover:bg-neutral-700 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:bg-neutral-200"
-            >
-              hello@example.com
-            </a>
-          </div>
-        </section>
+        <Section id="contact">
+          <Container className="py-16 sm:py-24">
+            <SectionHeading
+              align="center"
+              title="Get in touch"
+              description="Have a question about the library? Drop us a line."
+            />
+            <div className="mt-8 text-center">
+              <ButtonLink href="mailto:hello@example.com">
+                hello@example.com
+              </ButtonLink>
+            </div>
+          </Container>
+        </Section>
       </main>
 
       <Footer />

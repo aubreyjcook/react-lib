@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { ButtonLink, Container } from '@lib'
 
 const links = [
   { href: '#home', label: 'Home' },
-  { href: '#features', label: 'Features' },
   { href: '#components', label: 'Components' },
+  { href: '#features', label: 'Features' },
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
 ]
@@ -13,7 +14,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/80 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <Container className="flex h-16 items-center justify-between">
         <a href="#home" className="text-lg font-semibold tracking-tight">
           Acme
         </a>
@@ -28,12 +29,9 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="rounded-lg bg-neutral-950 px-4 py-2 text-sm font-medium text-neutral-50 transition-colors hover:bg-neutral-800 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:bg-neutral-200"
-          >
+          <ButtonLink href="#components" size="sm">
             Get started
-          </a>
+          </ButtonLink>
         </nav>
 
         <button
@@ -67,7 +65,7 @@ export default function Header() {
             </svg>
           )}
         </button>
-      </div>
+      </Container>
 
       {open && (
         <nav className="flex flex-col gap-1 border-t border-neutral-200 px-4 py-3 sm:hidden dark:border-neutral-800">
