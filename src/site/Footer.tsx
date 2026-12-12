@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="border-t border-neutral-200 dark:border-neutral-800">
       <Container className="flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
         <p className="text-sm text-neutral-500 dark:text-neutral-400">
-          © {year} Acme. All rights reserved.
+          © {year} React Component Library. All rights reserved.
         </p>
         <nav className="flex items-center gap-6">
           {links.map((link) => (

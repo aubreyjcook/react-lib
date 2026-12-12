@@ -43,7 +43,7 @@ export default function Sidebar({ active, open, onSelect, onClose }: SidebarProp
       {/* Static column on desktop */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-neutral-200 bg-neutral-50 lg:flex dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex h-16 items-center border-b border-neutral-200 px-6 text-lg font-semibold tracking-tight dark:border-neutral-800">
-          Acme App
+          React Component Library
         </div>
         <NavList active={active} onSelect={onSelect} />
       </aside>
@@ -58,7 +58,7 @@ export default function Sidebar({ active, open, onSelect, onClose }: SidebarProp
           />
           <aside className="absolute inset-y-0 left-0 flex w-64 flex-col border-r border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
             <div className="flex h-16 items-center justify-between border-b border-neutral-200 px-6 dark:border-neutral-800">
-              <span className="text-lg font-semibold tracking-tight">Acme App</span>
+              <span className="text-lg font-semibold tracking-tight">React Component Library</span>
               <button
                 type="button"
                 className="rounded-md p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-50"

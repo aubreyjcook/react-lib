@@ -16,7 +16,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/80 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/80">
       <Container className="flex h-16 items-center justify-between">
         <a href="#home" className="text-lg font-semibold tracking-tight">
-          Acme
+          React Component Library
         </a>
 
         <nav className="hidden items-center gap-8 sm:flex">
